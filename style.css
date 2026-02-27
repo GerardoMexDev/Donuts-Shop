@@ -1,48 +1,40 @@
 :root {
-    --clr-primary: #e91e63; /* Rosa */
-    --clr-teal: #26c6da;    /* Turquesa */
-    --clr-bg-hero: #81d4fa; /* Celeste */
+    --clr-primary: #e91e63;
+    --clr-teal: #26c6da;
+    --clr-bg-hero: #81d4fa;
     --clr-white: #ffffff;
-    --transition: all 0.3s ease;
 }
 
-/* 1. RESET GLOBAL (EL MÁS IMPORTANTE) */
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+.container { max-width: 1100px; margin: 0 auto; width: 90%; }
 
-/* Evita que cualquier imagen real rompa el diseño */
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-}
-
-.container { 
-    max-width: 1100px; 
-    margin: 0 auto; 
-    width: 90%; 
-}
-
-/* 2. HERO - FONDO Y ONDA */
+/* HERO ANIMADO */
 .hero {
     position: relative;
     min-height: 100vh;
-    background-color: var(--clr-bg-hero); /* Recuperamos el celeste */
+    background-color: var(--clr-bg-hero);
     display: flex;
     align-items: center;
-    overflow: hidden; 
 }
 
 .hero-images img {
-    width: 350px; /* Tamaño controlado */
+    width: 300px;
     position: absolute;
     z-index: 5;
-    /* Ajusta estas posiciones según quieras tus fotos */
-    right: 10%;
-    top: 20%;
 }
 
-.hero-wave { 
+.floating-img-1 { right: 10%; top: 20%; animation: float 6s ease-in-out infinite; }
+.floating-img-2 { right: 25%; bottom: 15%; animation: float 5s ease-in-out infinite reverse; }
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-wave {
     position: absolute;
     bottom: -1px;
     left: 0;
@@ -50,205 +42,50 @@ img {
     line-height: 0;
     z-index: 10;
     transform: scaleY(-1);
-    transform-origin: bottom; 
+    transform-origin: bottom;
 }
 
-.hero-wave svg {
-    fill: var(--clr-white); /* Onda blanca para conectar con Features */
-    height: 80px;
-    width: 100%;
-}
+/* MENÚ (NUEVO) */
+.menu-section { padding: 100px 0; text-align: center; background: #fff; }
+.section-title { font-size: 2.5rem; margin-bottom: 50px; color: var(--clr-primary); }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+.menu-item img { width: 200px; margin: 0 auto 20px; border-radius: 50%; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
 
-/* 3. CARACTERÍSTICAS ESCALONADAS */
-.grid-3 { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-    gap: 30px; 
-    padding: 120px 0; 
-}
-
-.feature-card {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-}
-
-@media (min-width: 992px) { 
-    .offset-down { transform: translateY(50px); } 
-}
-
-/* 4. EXPERIENCIA (ESTRICTO 70/30) */
-.experience { padding: 80px 0; }
-
-.experience-wrapper { 
-    display: flex; 
-    flex-wrap: wrap; 
-    border-radius: 25px; 
-    overflow: hidden; 
-    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-    background: white;
-}
-
-.experience-img-box { 
-    flex: 1 1 100%; 
-    height: 400px;
-}
-
-.experience-img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Tu foto no se deformará */
-}
-
-.experience-text-box { 
-    flex: 1 1 100%; 
-    background: var(--clr-primary); 
-    color: white; 
-    padding: 60px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
+/* EXPERIENCIA 70/30 */
 @media (min-width: 992px) {
-    .experience-img-box { flex: 0 0 70%; height: auto; } /* 70% Real */
-    .experience-text-box { flex: 0 0 30%; } /* 30% Real */
+    .experience-img-box { flex: 0 0 70%; }
+    .experience-text-box { flex: 0 0 30%; }
 }
 
-/* 5. LIFESTYLE - FONDO FIJO Y BLOQUES */
-.lifestyle { 
-    position: relative;
-    min-height: 120vh; /* Espacio para scroll */
-    margin-bottom: 100px; /* Ajusta este valor (80px a 120px) según qué tanto espacio quieras */
-}
-
+/* LIFESTYLE */
+.lifestyle { position: relative; min-height: 100vh; }
 .lifestyle-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('images/Life-Style.webp'); 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed; /* El efecto que buscas */
-    z-index: -1;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('images/Life-Style.webp');
+    background-size: cover; background-attachment: fixed; z-index: -1;
 }
-
-.lifestyle-grid { 
-    display: flex; 
-    flex-direction: column; 
-    width: 100%;
-}
-
-.ls-card { 
-    padding: 100px 40px; 
-    color: white; 
-    text-align: center;
-    width: 100%;
-}
-
-.ls-card h3 {
-    font-size: 2.5rem;
-    margin-bottom: 30px;
-    font-weight: 800;
-    text-transform: uppercase;
-}
+.ls-card { padding: 80px; color: white; transition: 0.3s; }
+.card-teal { background-color: rgba(38, 198, 218, 0.85); }
+.card-pink { background-color: rgba(233, 30, 99, 0.85); }
 
 @media (min-width: 992px) {
-    .ls-card { 
-        width: 50%; 
-        height: 100vh; 
-        display: flex; 
-        flex-direction: column; 
-        justify-content: center; 
-    }
-    .card-teal { align-self: flex-end; background-color: var(--clr-teal); opacity: 0.8; } /* Verde a la Derecha */
-    .card-pink { align-self: flex-start; background-color: var(--clr-primary);  opacity: 0.8;} /* Rosa a la Izquierda */
+    .lifestyle-grid { display: flex; height: 100vh; }
+    .ls-card { width: 50%; display: flex; flex-direction: column; justify-content: center; }
 }
 
-/* 6. FOOTER Y TARJETAS */
-.footer-pink-bg { 
-    background: var(--clr-primary); 
-    padding: 40px 0 100px; 
-    text-align: center; 
-    color: white;
-    position: relative;
-}
-
-/* Onda entre la sección anterior y el footer rosa */
+/* FOOTER WAVE FIXED */
+.footer-pink-bg { position: relative; background: var(--clr-primary); padding: 80px 0 150px; }
 .footer-wave-bottom {
     position: absolute;
     bottom: -1px;
     left: 0;
     width: 100%;
     line-height: 0;
-    z-index: 10;
 }
+.footer-wave-bottom svg { width: 100%; height: 80px; fill: var(--clr-primary); }
 
-.footer-wave-bottom svg {
-    fill: var(--clr-primary);
-    height: 80px;
-    width: 100%;
-}
-
-.footer-cards { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-    gap: 50px; 
-    margin-top: 80px; 
-}
-
-.f-card { 
-    background: white; 
-    color: #333; 
-    padding: 60px 25px 30px; 
-    border-radius: 15px; 
-    position: relative; 
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-.f-icon { 
-    position: absolute; 
-    top: -35px; 
-    left: 50%; 
-    transform: translateX(-50%); 
-    width: 75px; 
-    height: 75px; 
-    background: var(--clr-primary); 
-    border-radius: 50%; 
-    border: 4px solid white; 
-    display: flex; 
-    align-items: center; 
-    justify-content: center; 
-    color: white; 
-    font-size: 1.8rem; 
-}
-
-/* 7. IMAGEN FINAL DONUTS */
-.footer-bottom-area {
-    position: relative;
-    width: 100%;
-    height: 500px; 
-    overflow: hidden;
-}
-
-.footer-bg-donuts {
-    background-image: url('images/tu-foto-donuts-final.webp'); /* Asegúrate de que el nombre sea correcto */
-    background-size: cover;
-    background-position: center;
-    width: 100%;
-    height: 100%;
-}
-
-.footer-legal-overlay {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    padding: 30px 0;
-    background: rgba(0, 0, 0, 0.4);
-    color: white;
-    text-align: center;
+.footer-bottom-area { height: 450px; position: relative; }
+.footer-bg-donuts { 
+    background-image: url('images/tu-foto-donuts-final.webp'); 
+    background-size: cover; height: 100%; 
 }
