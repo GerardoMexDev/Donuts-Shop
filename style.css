@@ -121,6 +121,7 @@ img {
 .lifestyle { 
     position: relative;
     min-height: 120vh; /* Espacio para scroll */
+    margin-bottom: 100px; /* Ajusta este valor (80px a 120px) según qué tanto espacio quieras */
 }
 
 .lifestyle-bg {
@@ -149,6 +150,13 @@ img {
     width: 100%;
 }
 
+.ls-card h3 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
 @media (min-width: 992px) {
     .ls-card { 
         width: 50%; 
@@ -157,8 +165,8 @@ img {
         flex-direction: column; 
         justify-content: center; 
     }
-    .card-teal { align-self: flex-end; } /* Verde a la Derecha */
-    .card-pink { align-self: flex-start; } /* Rosa a la Izquierda */
+    .card-teal { align-self: flex-end; background-color: var(--clr-teal); opacity: 0.8; } /* Verde a la Derecha */
+    .card-pink { align-self: flex-start; background-color: var(--clr-primary);  opacity: 0.8;} /* Rosa a la Izquierda */
 }
 
 /* 6. FOOTER Y TARJETAS */
@@ -171,15 +179,16 @@ img {
 }
 
 /* Onda entre la sección anterior y el footer rosa */
-.footer-wave-top {
+.footer-wave-bottom {
     position: absolute;
-    top: -79px;
+    bottom: -1px;
     left: 0;
     width: 100%;
     line-height: 0;
+    z-index: 10;
 }
 
-.footer-wave-top svg {
+.footer-wave-bottom svg {
     fill: var(--clr-primary);
     height: 80px;
     width: 100%;
